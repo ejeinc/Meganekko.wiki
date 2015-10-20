@@ -113,3 +113,20 @@ public boolean onKeyMax(int keyCode, int repeatCount) {
   // Do something with key event
 }
 ```
+
+## フレームごとに処理をする
+
+1秒間にほぼ60回フレームが更新されるタイミングで何かの処理を行いたい場合は、`onFrame`メソッドにコールバックインターフェースを渡すことで通知を受け取ることができるようになります。
+
+```java
+onFrame(new FrameListener() {
+  @Override
+  public void onEvent(VrFrame vrFrame) {
+    // Do something on frame update
+  }
+});
+```
+
+## Minimum Vsync
+
+`setMinimumVsync`を使うことでAsynchronous TimeWarpを使用してCPU・GPU負荷を抑え低FPSにしつつヘッドトラッキングの追従性を確保することができます。`setMinimumVsync(2)`とすることでアプリケーション自体のレンダリングFPSは30になります。`setMinimumVsync(4)`とするとFPSは15になります。FPSが落ちても間のフレームはAsynchronous TimeWarpにより自動で補完されるため、あまり動きのないシーンであればほとんど違和感なく描画されます。
