@@ -51,3 +51,65 @@ public class MainActivity extends MeganekkoActivity {
   }
 }
 ```
+
+## イベントハンドリング
+
+タッチパッドのタップ・ダブルタップに応じた処理を行うには、`onTouchSingle`,`onTouchDouble`メソッドをオーバーライドします。
+
+```java
+public void onTouchSingle() {
+  // Do something on single tap
+}
+
+public void onTouchDouble() {
+  // Do something on double tap
+}
+```
+
+スワイプジェスチャーに応じた処理を行うには`onSwipeUp`,`onSwipeDown`,`onSwipeForward`,`onSwipeBack`をオーバーライドします。
+
+```java
+public void onSwipeUp() {
+  // Do something with swipe up gesture
+}
+
+public void onSwipeDown() {
+  // Do something with swipe down gesture
+}
+
+public void onSwipeForward() {
+  // Do something with swipe forward gesture
+}
+
+public void onSwipeBack() {
+  // Do something with swipe back gesture
+}
+```
+
+戻るボタン等のキーイベントを処理するには、`onKeyShortPress`,`onKeyDoubleTap`,`onKeyLongPress`,`onKeyDown`,`onKeyUp`,`onKeyMax`のメソッドをオーバーライドします。これらのメソッドはbooleanを返却し、**trueを返した場合はデフォルトの挙動をキャンセル**します。
+
+```java
+public boolean onKeyShortPress(int keyCode, int repeatCount) {
+  // Do something with key event
+}
+
+public boolean onKeyDoubleTap(int keyCode, int repeatCount) {
+  // Do something with key event
+}
+
+public boolean onKeyLongPress(int keyCode, int repeatCount) {
+  // Do something with key event
+}
+
+public boolean onKeyDown(int keyCode, int repeatCount) {
+  // Do something with key event
+}
+
+public boolean onKeyUp(int keyCode, int repeatCount) {
+  // Do something with key event
+}
+
+public boolean onKeyMax(int keyCode, int repeatCount) {
+  // Do something with key event
+}
+```
