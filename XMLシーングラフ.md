@@ -47,6 +47,19 @@ Meganekkoでは、VRシーンをXMLで記述します。XMLはルート要素と
 </scene>
 ```
 
+## プリミティブオブジェクト
+
+* `<cube>` : 1辺の長さが`1.0`の立方体
+* `<sphere>` : 半径が`1.0`の球
+* `<cone>` : 円錐
+* `<cylinder>` : 円柱
+
+## その他のオブジェクト
+
+* `<video>` : `VideoSceneObject`を作成します。プログラム側で`setMediaPlayer`を呼ぶ必要があります。
+* `<canvas>` : `CanvasSceneObject`を作成します。`canvasSize="512 512"`のようにしてキャンバスの解像度を指定します。
+* `<view>` : `ViewSceneObject`を作成します。`layout="@layout/my_view"`のようにしてViewを指定します。
+
 ## 独自クラスの使用
 
 **1.0.4以上**
