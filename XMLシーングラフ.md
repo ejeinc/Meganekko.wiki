@@ -10,11 +10,12 @@ Meganekkoでは、VRシーンをXMLで記述します。XMLはルート要素と
 
 ```xml
 <scene>
-  <object
-    position="0.0 0.0 -5.0"
-    drawable="@mipmap/ic_launcher"
-    width="1.0"
-    height="1.0" />
+    <view
+        height="1.0"
+        id="@+id/myObject"
+        layout="@layout/hello_world"
+        width="1.0"
+        z="-3.0" />
 </scene>
 ```
 
@@ -23,38 +24,28 @@ Meganekkoでは、VRシーンをXMLで記述します。XMLはルート要素と
 ```xml
 <scene>
     <!-- Objects can be nested -->
-    <object
-        name="parent"
-        drawable="@mipmap/ic_launcher"
+    <view
         height="1.0"
-        position="0.0 0.0 -5.0"
-        width="1.0">
+        layout="@layout/hello_world"
+        width="1.0"
+        z="-3.0">
 
-        <object
-            name="child1"
-            drawable="@mipmap/ic_launcher"
+        <view
             height="1.0"
-            position="1.0 0.0 0.0"
-            width="1.0" />
+            layout="@layout/hello_world"
+            width="1.0"
+            x="-3.0" />
 
-        <object
-            name="child2"
-            drawable="@mipmap/ic_launcher"
+        <view
             height="1.0"
-            position="-1.0 0.0 0.0"
-            width="1.0" />
-    </object>
+            layout="@layout/hello_world"
+            width="1.0"
+            y="3.0" />
+    </view>
 </scene>
 ```
 
-## プリミティブオブジェクト
-
-* `<cube>` : 1辺の長さが`1.0`の立方体
-* `<sphere>` : 半径が`1.0`の球
-* `<cone>` : 円錐
-* `<cylinder>` : 円柱
-
-## その他のオブジェクト
+## 要素名に指定できるオブジェクト
 
 * `<video>` : `VideoSceneObject`を作成します。プログラム側で`setMediaPlayer`を呼ぶ必要があります。
 * `<canvas>` : `CanvasSceneObject`を作成します。`canvasSize="512 512"`のようにしてキャンバスの解像度を指定します。
