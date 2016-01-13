@@ -1,7 +1,8 @@
-XMLシーングラフの`<object>`に指定可能な属性値です。
+XMLシーングラフの`<view>`に指定可能な属性値です。
 
 | 属性 | 説明 |
 | --- | --- |
+| layout | 描画に使用するlayoutリソースを`@layout/my_layout`のように指定します。 |
 | id | オブジェクトのIDです。`findObjectById`でオブジェクトを取得するのに使用します。 |
 | name | オブジェクトの名前です。`findObjectByName`でオブジェクトを取得するのに使用します。 |
 | visible | 可視設定です。`false`を指定すると画面に表示されなくなります。 |
