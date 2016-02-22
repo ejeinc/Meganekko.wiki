@@ -5,7 +5,8 @@
     <object
         id="@+id/player"
         width="3.2"
-        height="1.8" />
+        height="1.8"
+        z="-5.0" />
 </scene>
 ```
 
