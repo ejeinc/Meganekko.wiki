@@ -12,7 +12,7 @@ Add dependency to build.gradle.
 
 ```groovy
 dependencies {
-    compile 'com.eje_c:meganekko:1.0.0'
+    compile 'com.eje_c:meganekko:2.0.0'
 }
 ```
 
