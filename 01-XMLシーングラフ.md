@@ -14,9 +14,23 @@ XMLはルート要素として`<scene>`を持ちます。
 <scene>
     <object
         id="@+id/myObject"
-        layout="@layout/hello_world"
+        texture="@layout/hello_world"
         width="1.0"
         height="1.0"
+        z="-5.0" />
+</scene>
+```
+
+drawableリソースを描画することもできます。
+
+```xml
+<scene>
+    <object
+        id="@+id/myObject"
+        texture="@drawable/ic_launcher"
+        width="0.5"
+        height="0.5"
+        y="1.0"
         z="-5.0" />
 </scene>
 ```
@@ -35,14 +49,14 @@ XMLはルート要素として`<scene>`を持ちます。
 
         <object
             id="@+id/leftObject"
-            layout="@layout/hello_world"
+            texture="@drawable/ic_launcher"
             width="1.0"
             height="1.0"
             x="-3.0" />
 
         <object
             id="@+id/upperObject"
-            layout="@layout/hello_world"
+            texture="@drawable/ic_launcher"
             width="1.0"
             height="1.0"
             y="3.0" />
