@@ -22,4 +22,4 @@ public class App extends MeganekkoApp {
 }
 ```
 
-主な役割分担としては、`MeganekkoActivity`を継承したクラスでは`Service`を起動したり`BroadcastReceiver`を設定したり、Androidのシステムに関わる処理を実装していき、`MeganekkoApp`を継承したクラスではVRシーンに関連する処理を実装していくのが良いでしょう。
+主な役割分担としては、`MeganekkoActivity`を継承したクラスでは`Service`を起動したり`BroadcastReceiver`を設定したり、Androidのシステムに関わる処理を、`MeganekkoApp`を継承したクラスではVRシーンに関連する処理を中心に実装していくのが良いでしょう。
