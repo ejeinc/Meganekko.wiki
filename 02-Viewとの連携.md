@@ -43,7 +43,16 @@ TextView textView = (TextView) view.findViewById(R.id.my_text);
 textView.setText("Hello World!");
 ```
 
-注意しなければいけないのはMeganekkoでは**Viewの描画はAndroidのメインスレッドではなくGLスレッドで行われる**という点です。`setText`などViewの描画内容の変更を行う処理はGLスレッドで行う必要があります。
+注意しなければいけないのはMeganekkoでは**Viewの描画はAndroidのメインスレッドではなくGLスレッドで行われる**という点です。`setText`などViewの描画内容の変更を行う処理はGLスレッドで行う必要があります。GLスレッド以外からViewを更新したい場合は、`runOnGlThread`を使用します。
+
+```java
+app.runOnGlThread(new Runnable() {
+    public void run() {
+        TextView textView = (TextView) view.findViewById(R.id.my_text);
+        textView.setText("Hello World!");
+    }
+});
+```
 
 逆に`setPressed`など内部的に`Looper`を使用するAPIはAndroidのメインスレッドで実行する必要があります。
 
@@ -57,7 +66,8 @@ app.runOnUiThread(new Runnable() {
 
 ### (必要に応じて)Viewのサイズを再計算する
 
-Android標準アプリではViewの内容を変更した時にViewのサイズが変わると自動的に描画領域を再計算してくれますが、MeganekkoではViewの描画領域の変更は今のところ自動で反映できません。
+例えばTextViewに最初にHelloという文字が設定されていて、後からHello World!という文字に変えたとします。文字数が変わるとViewの描画領域のサイズが変わる場合があります。
+Android標準アプリではViewの内容を変更した時にViewのサイズが変わると自動的に描画領域を再計算してくれますが、MeganekkoではViewの描画領域の変更は自動で反映できません。
 
 以下のコードでViewのサイズを再計算できます。今後もっとわかりやすいAPIを用意する予定です。
 
@@ -81,6 +91,31 @@ Mesh oldMesh = sceneObject.mesh()
 oldMesh.delete();
 
 // 新しいMeshを設定
+Mesh mesh = Mesh.createQuad(0.006f * view.getMeasuredWidth(), 0.006f * view.getMeasuredHeight());
+sceneObject.mesh(mesh);
+```
+
+以上のことをまとめると、以下のような流れになります。
+
+```java
+// Viewを取得する
+SceneObject obj;
+Texture.ViewRenderer textureRenderer = (Texture.ViewRenderer) object.material().texture().getRenderer());
+View view = textureRenderer.getView();
+
+// viewを操作する処理を行う
+TextView textView = (TextView) view.findViewById(R.id.my_text);
+textView.setText("Hello World!");
+
+// Viewのサイズを再計算する
+view.measure(0, 0);
+view.layout(0, 0, view.getMeasuredWidth(), view.getMeasuredHeight());
+
+// 古いMeshを削除
+Mesh oldMesh = sceneObject.mesh()
+oldMesh.delete();
+
+// Viewのサイズに合わせたMeshを作成して設定
 Mesh mesh = Mesh.createQuad(0.006f * view.getMeasuredWidth(), 0.006f * view.getMeasuredHeight());
 sceneObject.mesh(mesh);
 ```
