@@ -14,8 +14,8 @@ SceneObject sceneObject = new SceneObject();
 sceneObject.material(material);
 sceneObject.mesh(mesh);
 
+// (0, 0, 0)の位置に表示されても見えないので適当に奥の位置に設定する
 sceneObject.position(new Vector3f(0, 1, -5));
 
 getScene().addChildObject(sceneObject);
 ```
-
