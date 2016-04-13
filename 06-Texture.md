@@ -1,3 +1,5 @@
+Viewを使用する以外にもSceneObjectを描画する方法があります。`Texture`を使うと様々なソースをシーンに描画することができます。
+
 ```java
 Texture texture = sceneObject.material().texture();
 
