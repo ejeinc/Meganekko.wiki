@@ -1,33 +1,40 @@
-XMLシーングラフの中で`<view>`要素を使うことで、res/layout内にあるレイアウトXMLを使って画面をレンダリングすることができます。
+XMLシーングラフの中で`<object texture="@layout/my_view">`のように`texture`に`@layout/xxx`を指定することで、通常のAndroidアプリのようにres/layout内にあるレイアウトXMLを使って画面をレンダリングすることができます。
 
 ```xml
 <scene>
-    <view
-        layout="@layout/activity_main"
+    // (0, 0, -5)の位置にlayout/activity_mainの内容を描画する
+    <object
+        texture="@layout/activity_main"
         position="0.0 0.0 -5.0" />
 </scene>
 ```
 
-Javaから操作する場合は`ViewSceneObject`を使用します。
+Viewの内容をプログラムから操作する場合はちょっと手間がかかります。
 
-```xml
-<scene>
-    <view
-        name="myView"
-        layout="@layout/activity_main"
-        position="0.0 0.0 -5.0" />
-</scene>
-```
+1. SceneObjectを取得する
+2. SceneObjectからViewを取得する
+3. Viewの内容を変更する
+4. (必要に応じて)Viewのサイズを再計算する
 
-```java
-ViewSceneObject myView = (ViewSceneObject) findObjectByName("myView");
-View view = myView.getView();
-```
+現状まだAPIがわかりやすくなっていないので、今後わかりやすいAPIでViewを操作できるようにする予定です。
 
-Viewの内容を変更した場合は`updateLayout()`を呼び出してViewのサイズを再計算してください。
+### SceneObjectを取得する
+
+これは`Scene.findObjectById`で簡単に行なえます。
 
 ```java
-ViewSceneObject myView = (ViewSceneObject) findObjectByName("myView");
-...
-myView.updateLayout();
+SceneObject obj = getScene().findObjectById(R.id.my_object);
 ```
+
+### SceneObjectからViewを取得する
+
+以下のコードでViewを取得できます。今後もっとわかりやすいAPIを用意する予定です。
+
+```java
+SceneObject obj;
+Texture.ViewRenderer textureRenderer = (Texture.ViewRenderer) object.material().texture().getRenderer());
+View view = textureRenderer.getView();
+```
+
+### Viewの内容を変更する
+### (必要に応じて)Viewのサイズを再計算する
