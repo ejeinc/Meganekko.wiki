@@ -8,8 +8,10 @@ View view = createView(); // なんらかの方法でViewを作成
 Material material = new Material();
 material.texture().set(view);
 
+// material.texture().set(view) を呼ぶと内部的にViewの描画サイズが計算されるので、その大きさに合わせた長方形Meshを作成する
 Mesh mesh = Mesh.createQuad(0.006f * view.getMeasuredWidth(), 0.006f * view.getMeasuredHeight());
 
+// 新規SceneObjectを作成して、MaterialとMeshを設定する
 SceneObject sceneObject = new SceneObject();
 sceneObject.material(material);
 sceneObject.mesh(mesh);
