@@ -27,4 +27,4 @@ texture.set(mp);
 getWidth | 設定したいCanvasの幅を返します。
 getHeight | 設定したいCanvasの高さを返します。
 isDirty | trueを返した場合は描画処理が実行されます。falseを返した場合は描画処理が実行されず、直前に描画した内容が表示され続けます。描画内容が変更されない場合はfalseを返すことで処理時間を節約できます。
-render | 描画処理を行います。
+render | 引数に渡された`Canvas`に対して描画処理を行います。
