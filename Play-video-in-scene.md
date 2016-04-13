@@ -1,4 +1,14 @@
-## res/xml/scene.xml
+MediaPlayerをTextureにセットすることでSceneObjectの表面に動画を表示することができます。
+
+```java
+MediaPlayer mp;
+SceneObject obj;
+obj.material().texture().set(mp);
+```
+
+## 例
+
+シーン(res/xml/scene.xml)を以下のように作成します。
 
 ```xml
 <scene>
@@ -10,10 +20,9 @@
 </scene>
 ```
 
-## App (MeganekkoApp)
+SceneObjectにMediaPlayerを設定するコードです。
 
 ```java
-
 public class App extends MeganekkoApp {
     private MediaPlayer mediaPlayer;
 
@@ -23,15 +32,9 @@ public class App extends MeganekkoApp {
         setSceneFromXML(R.xml.scene);
 
         SceneObject player = getScene().findObjectById(R.id.player);
-        player.getRenderData().getMaterial().getTexture().set(mediaPlayer);
+        player.material().texture().set(mediaPlayer);
 
         mediaPlayer.start();
-    }
-
-    @Override
-    public void shutdown() {
-        super.shutdown();
-        mediaPlayer.release();
     }
 }
 ```
