@@ -34,14 +34,14 @@ XMLはルート要素として`<scene>`を持ちます。
         z="-5.0">
 
         <object
-            id="@+id/myObject"
+            id="@+id/leftObject"
             layout="@layout/hello_world"
             width="1.0"
             height="1.0"
             x="-3.0" />
 
         <object
-            id="@+id/myObject"
+            id="@+id/upperObject"
             layout="@layout/hello_world"
             width="1.0"
             height="1.0"
@@ -55,3 +55,29 @@ XMLはルート要素として`<scene>`を持ちます。
 `Scene`を継承した独自クラスを利用する場合、`<scene class="クラス名">`のようにすることで`Scene`を継承したクラスをルートとして利用することができます。
 
 また、`<object class="クラス名">`のようにすることでシーングラフ内で`SceneObject`を継承した独自クラスを利用することができます。
+
+
+## シーンの設定
+
+XMLシーンを作成してres/xml/内に配置したら、`MeganekkoApp`を継承したクラスのコンストラクタで`setSceneFromXML`を呼び出すことでシーンが描画されるようになります。
+
+```java
+public class MyApp extends MeganekkoApp {
+    public MyApp(Meganekko meganekko) {
+        super(meganekko);
+        setSceneFromXML(R.xml.scene);
+    }
+}
+```
+
+シーン内のオブジェクトをプログラムから操作するには、`Scene.findObjectById`で`SceneObject`を取得します。
+
+```java
+public class MyApp extends MeganekkoApp {
+    public MyApp(Meganekko meganekko) {
+        super(meganekko);
+        setSceneFromXML(R.xml.scene);
+        SceneObject myObject = getScene().findObjectById(R.id.myObject);
+    }
+}
+```
