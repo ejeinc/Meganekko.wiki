@@ -37,4 +37,52 @@ View view = textureRenderer.getView();
 ```
 
 ### Viewの内容を変更する
+
+通常のAndroidアプリを作る場合と同じように、`findViewById`でViewを取得して編集します。
+
+```java
+TextView textView = (TextView) view.findViewById(R.id.my_text);
+textView.setText("Hello World!");
+```
+
+注意しなければいけないのはMeganekkoでは**Viewの描画はAndroidのメインスレッドではなくGLスレッドで行われる**という点です。`setText`などViewの描画内容の変更を行う処理はGLスレッドで行う必要があります。
+
+逆に`setPressed`など内部的に`Looper`を使用するAPIはAndroidのメインスレッドで実行する必要があります。
+
+```java
+app.runOnUiThread(new Runnable() {
+    public void run() {
+        view.setPressed(true);
+    }
+});
+```
+
 ### (必要に応じて)Viewのサイズを再計算する
+
+Android標準アプリではViewの内容を変更した時にViewのサイズが変わると自動的に描画領域を再計算してくれますが、MeganekkoではViewの描画領域の変更は今のところ自動で反映できません。
+
+以下のコードでViewのサイズを再計算できます。今後もっとわかりやすいAPIを用意する予定です。
+
+```java
+view.measure(0, 0);
+view.layout(0, 0, view.getMeasuredWidth(), view.getMeasuredHeight());
+```
+
+大元のViewのサイズが変わると、それに合わせてSceneObjectのMeshのサイズを変えないと歪んだ表示になってしまいます。
+Viewのサイズに合わせたMeshは以下のコードで作成できます。今後もっとわかりやすいAPIを用意する予定です。
+
+```java
+Mesh mesh = Mesh.createQuad(0.006f * view.getMeasuredWidth(), 0.006f * view.getMeasuredHeight());
+```
+
+作成したMeshをSceneObjectに設定します。その際、古いMeshのネイティブリソースを開放するために`delete`を呼ぶようにしてください。
+
+```java
+// 古いMeshを削除
+Mesh oldMesh = sceneObject.mesh()
+oldMesh.delete();
+
+// 新しいMeshを設定
+Mesh mesh = Mesh.createQuad(0.006f * view.getMeasuredWidth(), 0.006f * view.getMeasuredHeight());
+sceneObject.mesh(mesh);
+```
