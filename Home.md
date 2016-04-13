@@ -12,29 +12,16 @@ Add dependency to build.gradle.
 
 ```groovy
 dependencies {
-    compile 'com.eje_c:meganekko:2.0.0'
+    compile 'com.eje_c:meganekko:2.0.12'
 }
-```
-
-Add permission to AndroidManifest.xml.
-
-```xml
-<uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
 ```
 
 Add some attributes to AndroidManifest.xml
 
 ```xml
 <application
-    android:allowBackup="true"
     android:icon="@mipmap/ic_launcher"
-    android:label="@string/app_name"
-    android:theme="@android:style/Theme.Black.NoTitleBar.Fullscreen">
-
-    <!-- Required meta data -->
-    <meta-data
-        android:name="com.samsung.android.vr.application.mode"
-        android:value="vr_only" />
+    android:label="@string/app_name">
 
     <!-- Preferred configuration -->
     <activity
