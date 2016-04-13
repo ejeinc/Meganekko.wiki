@@ -1,5 +1,5 @@
 ```java
-Texture texture = sceneObject.getRenderData().getMaterial().getTexture();
+Texture texture = sceneObject.material().texture();
 
 // Texture from Bitmap
 Bitmap bmp = BitmapFactory.decodeFile(filepath);
