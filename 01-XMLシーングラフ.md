@@ -75,9 +75,12 @@ public class MyApp extends MeganekkoApp {
 }
 ```
 
-アプリケーション内で描画するシーンを切り替えることもできます。別のシーンを`setSceneFromXML`で指定すれば良いです。
+## 複数のシーンを切り替える
 
-Activityの遷移とは異なり、`setSceneFromXML`でシーンを設定した後に戻るボタンを押しても前のシーンに戻ることはできません。後から元のシーンに戻ってくる動作をしたい場合は、独自に実装する必要があります。なお、シーンの切り替えによってもう二度と使用されることのない不要なシーンができた場合は、`delete`メソッドを呼び出してネイティブリソースを開放する必要があります。
+アプリケーション内で描画するシーンを切り替えることもできます。別のシーンを`setSceneFromXML`で指定すれば良いです。
+シーンの切り替えによってもう二度と使用されることのない不要なシーンができた場合は、`delete`メソッドを呼び出してネイティブリソースを開放する必要があります。
+
+Activityの遷移とは異なり、`setSceneFromXML`でシーンを設定した後に戻るボタンを押しても前のシーンに戻ることはできません。後から元のシーンに戻ってくる動作をしたい場合は、独自に実装する必要があります。一度`setSceneFromXML`で作成されたシーンを`getScene`で取得してから再設定する際には`setScene`を使います。
 
 ```java
 public class MyApp extends MeganekkoApp {
@@ -99,7 +102,6 @@ public class MyApp extends MeganekkoApp {
         super.update();
     }
 
-    
     @Override
     public boolean onKeyShortPress(int keyCode, int repeatCount) {
         if (keyCode == KeyCode.OVR_KEY_BACK) {
