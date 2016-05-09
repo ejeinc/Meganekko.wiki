@@ -24,9 +24,18 @@ Viewの内容をプログラムから操作する場合はちょっと手間が�
 SceneObject obj = getScene().findObjectById(R.id.my_object);
 ```
 
-### SceneObjectからViewを取得する
+### SceneObjectからViewを取得する(2.1.0)
 
-以下のコードでViewを取得できます。今後もっとわかりやすいAPIを用意する予定です。
+以下のコードでViewを取得できます。
+
+```java
+SceneObject obj;
+View view = obj.view();
+```
+
+### SceneObjectからViewを取得する(2.1.0以前)
+
+以下のコードでViewを取得できます。
 
 ```java
 SceneObject obj;
@@ -69,26 +78,39 @@ app.runOnUiThread(new Runnable() {
 例えばTextViewに最初にHelloという文字が設定されていて、後からHello World!という文字に変えたとします。文字数が変わるとViewの描画領域のサイズが変わる場合があります。
 Android標準アプリではViewの内容を変更した時にViewのサイズが変わると自動的に描画領域を再計算してくれますが、MeganekkoではViewの描画領域の変更は自動で反映できません。
 
-以下のコードでViewのサイズを再計算できます。今後もっとわかりやすいAPIを用意する予定です。
+以下のコードでViewのサイズを再計算できます。
+
+#### 2.1.0以前
 
 ```java
 view.measure(0, 0);
 view.layout(0, 0, view.getMeasuredWidth(), view.getMeasuredHeight());
 ```
 
-大元のViewのサイズが変わると、それに合わせてSceneObjectのMeshのサイズを変えないと歪んだ表示になってしまいます。
-Viewのサイズに合わせたMeshは以下のコードで作成できます。今後もっとわかりやすいAPIを用意する予定です。
+#### 2.1.0
 
 ```java
-Mesh mesh = Mesh.createQuad(0.006f * view.getMeasuredWidth(), 0.006f * view.getMeasuredHeight());
+SceneObject obj;
+obj.updateViewLayout();
 ```
 
-作成したMeshをSceneObjectに設定します。その際、古いMeshのネイティブリソースを開放するために`delete`を呼ぶようにしてください。
+大元のViewのサイズが変わると、それに合わせてSceneObjectのMeshのサイズを変えないと歪んだ表示になってしまいます。
+2.1.0では`updateViewLayout(true)`とすることで、Meshのサイズも一緒に変更します。
+Viewのサイズに合わせたMeshを作成する場合は、以下のようにします。
 
 ```java
-// 古いMeshを削除
-Mesh oldMesh = sceneObject.mesh()
-oldMesh.delete();
+// 2.1.0以前
+// Mesh mesh = Mesh.createQuad(0.006f * view.getMeasuredWidth(), 0.006f * view.getMeasuredHeight());
+
+Mesh mesh = Mesh.from(view); // 2.1.0
+```
+
+作成したMeshをSceneObjectに設定します。~~その際、古いMeshのネイティブリソースを開放するために`delete`を呼ぶようにしてください。~~2.1.0ではなくなりました。
+
+```java
+// 古いMeshを削除 (2.1.0以前)
+// Mesh oldMesh = sceneObject.mesh()
+// oldMesh.delete();
 
 // 新しいMeshを設定
 Mesh mesh = Mesh.createQuad(0.006f * view.getMeasuredWidth(), 0.006f * view.getMeasuredHeight());
@@ -96,6 +118,8 @@ sceneObject.mesh(mesh);
 ```
 
 以上のことをまとめると、以下のような流れになります。
+
+#### 2.1.0以前
 
 ```java
 // Viewを取得する
@@ -118,4 +142,19 @@ oldMesh.delete();
 // Viewのサイズに合わせたMeshを作成して設定
 Mesh mesh = Mesh.createQuad(0.006f * view.getMeasuredWidth(), 0.006f * view.getMeasuredHeight());
 sceneObject.mesh(mesh);
+```
+
+#### 2.1.0
+
+```java
+// Viewを取得する
+SceneObject obj;
+View view = obj.view();
+
+// viewを操作する処理を行う
+TextView textView = (TextView) view.findViewById(R.id.my_text);
+textView.setText("Hello World!");
+
+// Viewのサイズを再計算する(Meshも再設定する)
+obj.updateViewLayout(true);
 ```
