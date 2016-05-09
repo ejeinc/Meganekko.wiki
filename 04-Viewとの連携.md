@@ -24,23 +24,19 @@ Viewの内容をプログラムから操作する場合はちょっと手間が�
 SceneObject obj = getScene().findObjectById(R.id.my_object);
 ```
 
-### SceneObjectからViewを取得する(2.1.0)
+### SceneObjectからViewを取得する
 
 以下のコードでViewを取得できます。
 
 ```java
 SceneObject obj;
+
+// 2.1.0以前
+// Texture.ViewRenderer textureRenderer = (Texture.ViewRenderer) object.material().texture().getRenderer());
+// View view = textureRenderer.getView();
+
+// 2.1.0
 View view = obj.view();
-```
-
-### SceneObjectからViewを取得する(2.1.0以前)
-
-以下のコードでViewを取得できます。
-
-```java
-SceneObject obj;
-Texture.ViewRenderer textureRenderer = (Texture.ViewRenderer) object.material().texture().getRenderer());
-View view = textureRenderer.getView();
 ```
 
 ### Viewの内容を変更する
@@ -80,16 +76,12 @@ Android標準アプリではViewの内容を変更した時にViewのサイズ�
 
 以下のコードでViewのサイズを再計算できます。
 
-#### 2.1.0以前
-
 ```java
-view.measure(0, 0);
-view.layout(0, 0, view.getMeasuredWidth(), view.getMeasuredHeight());
-```
+// 2.1.0以前
+// view.measure(0, 0);
+// view.layout(0, 0, view.getMeasuredWidth(), view.getMeasuredHeight());
 
-#### 2.1.0
-
-```java
+// 2.1.0
 SceneObject obj;
 obj.updateViewLayout();
 ```
