@@ -4,7 +4,7 @@ SceneObjectの位置・拡大率・回転はそれぞれ`position`,`scale`,`rota
 SceneObject obj;
 obj.position(new Vector3f(0, 2, -6));
 obj.scale(new Vector3f(0.5f, 0.75f, 1));
-obj.rotation(new Quaternionf().rotate((float) Math.PI,0,0)); // X軸を中心に180度(PIラジアン)回転
+obj.rotation(new Quaternionf().rotateX((float) Math.PI)); // X軸を中心に180度(PIラジアン)回転
 ```
 
 また、現在の値は引数のないバージョンの各メソッドで取得できます。
