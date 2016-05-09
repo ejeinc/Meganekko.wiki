@@ -13,11 +13,14 @@ public class MainActivity extends MeganekkoActivity {
 public class App extends MeganekkoApp {
     public App(Meganekko meganekko) {
         super(meganekko);
-        // シーンの初期化等を行う
+        // シーンの初期化等を行う(何らかのシーンをここで設定しないとエラーで落ちます)
+        setSceneFromXML(R.xml.scene);
     }
 
     public void update() {
         // 1秒間に約60回実行され、オブジェクトを操作したりユーザーの操作に応答したりする処理を書く
+
+        super.update(); // オーバーライドする時は必ず親のメソッドを呼び出すこと
     }
 }
 ```
