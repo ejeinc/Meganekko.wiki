@@ -88,3 +88,5 @@ public class MyApp extends MeganekkoApp {
     }
 }
 ```
+
+シーンとシーンオブジェクトについての詳細は[こちら](https://github.com/ejeinc/Meganekko/wiki/%E3%82%B7%E3%83%BC%E3%83%B3%E3%81%A8%E3%82%B7%E3%83%BC%E3%83%B3%E3%82%AA%E3%83%96%E3%82%B8%E3%82%A7%E3%82%AF%E3%83%88)
