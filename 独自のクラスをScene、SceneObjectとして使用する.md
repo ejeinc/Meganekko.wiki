@@ -10,8 +10,8 @@ public class MyScene extends Scene {
 ```xml
 <scene class="com.yourcompany.MyScene">
     <object
-        id="@+id/myObject"
-        layout="@layout/hello_world"
+        id="myObject"
+        texture="@layout/hello_world"
         width="1.0"
         height="1.0"
         z="-5.0" />
@@ -31,8 +31,8 @@ public class MyObject extends SceneObject {
 <scene>
     <object
         class="com.yourcompany.MyObject"
-        id="@+id/myObject"
-        layout="@layout/hello_world"
+        id="myObject"
+        texture="@layout/hello_world"
         width="1.0"
         height="1.0"
         z="-5.0" />
