@@ -9,7 +9,7 @@ XMLシーングラフの中で`<object texture="@layout/my_view">`のように`t
 </scene>
 ```
 
-Viewの内容をプログラムから操作する場合はちょっと手間がかかります。
+Viewの内容をプログラムから操作する場合は以下の手順を踏みます。
 
 1. SceneObjectを取得する
 2. SceneObjectからViewを取得する
@@ -18,10 +18,10 @@ Viewの内容をプログラムから操作する場合はちょっと手間が�
 
 ### SceneObjectを取得する
 
-これは`Scene.findObjectById`で簡単に行なえます。
+これは`Scene.findObjectById`で行なえます。
 
 ```java
-SceneObject obj = getScene().findObjectById(R.id.my_object);
+SceneObject obj = getScene().findObjectById("my_object");
 ```
 
 ### SceneObjectからViewを取得する
@@ -29,14 +29,11 @@ SceneObject obj = getScene().findObjectById(R.id.my_object);
 以下のコードでViewを取得できます。
 
 ```java
-SceneObject obj;
+View view = obj.view();
 
 // 2.1.0以前
 // Texture.ViewRenderer textureRenderer = (Texture.ViewRenderer) object.material().texture().getRenderer());
 // View view = textureRenderer.getView();
-
-// 2.1.0
-View view = obj.view();
 ```
 
 ### Viewの内容を変更する
@@ -77,13 +74,11 @@ Android標準アプリではViewの内容を変更した時にViewのサイズ�
 以下のコードでViewのサイズを再計算できます。
 
 ```java
+obj.updateViewLayout();
+
 // 2.1.0以前
 // view.measure(0, 0);
 // view.layout(0, 0, view.getMeasuredWidth(), view.getMeasuredHeight());
-
-// 2.1.0
-SceneObject obj;
-obj.updateViewLayout();
 ```
 
 大元のViewのサイズが変わると、それに合わせてSceneObjectのMeshのサイズを変えないと歪んだ表示になってしまいます。
@@ -91,10 +86,10 @@ obj.updateViewLayout();
 Viewのサイズに合わせたMeshを作成する場合は、以下のようにします。
 
 ```java
+Mesh mesh = Mesh.from(view);
+
 // 2.1.0以前
 // Mesh mesh = Mesh.createQuad(0.006f * view.getMeasuredWidth(), 0.006f * view.getMeasuredHeight());
-
-Mesh mesh = Mesh.from(view); // 2.1.0
 ```
 
 作成したMeshをSceneObjectに設定します。~~その際、古いMeshのネイティブリソースを開放するために`delete`を呼ぶようにしてください。~~2.1.0ではなくなりました。
@@ -105,42 +100,14 @@ Mesh mesh = Mesh.from(view); // 2.1.0
 // oldMesh.delete();
 
 // 新しいMeshを設定
-Mesh mesh = Mesh.createQuad(0.006f * view.getMeasuredWidth(), 0.006f * view.getMeasuredHeight());
 sceneObject.mesh(mesh);
 ```
 
 以上のことをまとめると、以下のような流れになります。
 
-#### 2.1.0以前
-
 ```java
 // Viewを取得する
-SceneObject obj;
-Texture.ViewRenderer textureRenderer = (Texture.ViewRenderer) object.material().texture().getRenderer());
-View view = textureRenderer.getView();
-
-// viewを操作する処理を行う
-TextView textView = (TextView) view.findViewById(R.id.my_text);
-textView.setText("Hello World!");
-
-// Viewのサイズを再計算する
-view.measure(0, 0);
-view.layout(0, 0, view.getMeasuredWidth(), view.getMeasuredHeight());
-
-// 古いMeshを削除
-Mesh oldMesh = sceneObject.mesh()
-oldMesh.delete();
-
-// Viewのサイズに合わせたMeshを作成して設定
-Mesh mesh = Mesh.createQuad(0.006f * view.getMeasuredWidth(), 0.006f * view.getMeasuredHeight());
-sceneObject.mesh(mesh);
-```
-
-#### 2.1.0
-
-```java
-// Viewを取得する
-SceneObject obj;
+SceneObject obj = getScene().findObjectById("my_object");
 View view = obj.view();
 
 // viewを操作する処理を行う
