@@ -21,7 +21,7 @@ Viewの内容をプログラムから操作する場合は以下の手順を踏�
 これは`Scene.findObjectById`で行なえます。
 
 ```java
-SceneObject obj = getScene().findObjectById("my_object");
+SceneObject obj = getScene().findObjectById(R.id.my_object);
 ```
 
 ### SceneObjectからViewを取得する
@@ -107,7 +107,7 @@ sceneObject.mesh(mesh);
 
 ```java
 // Viewを取得する
-SceneObject obj = getScene().findObjectById("my_object");
+SceneObject obj = getScene().findObjectById(R.id.my_object);
 View view = obj.view();
 
 // viewを操作する処理を行う
