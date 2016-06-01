@@ -13,7 +13,7 @@ XMLはルート要素として`<scene>`を持ちます。
 ```xml
 <scene>
     <object
-        id="myObject"
+        id="@+id/myObject"
         texture="@layout/hello_world"
         width="1.0"
         height="1.0"
@@ -26,7 +26,7 @@ drawableリソースを描画することもできます。
 ```xml
 <scene>
     <object
-        id="myObject"
+        id="@+id/myObject"
         texture="@drawable/ic_launcher"
         width="0.5"
         height="0.5"
@@ -41,21 +41,21 @@ drawableリソースを描画することもできます。
 <scene>
     <!-- Objects can be nested -->
     <object
-        id="myObject"
+        id="@+id/myObject"
         layout="@layout/hello_world"
         width="1.0"
         height="1.0"
         z="-5.0">
 
         <object
-            id="leftObject"
+            id="@+id/leftObject"
             texture="@drawable/ic_launcher"
             width="1.0"
             height="1.0"
             x="-3.0" />
 
         <object
-            id="upperObject"
+            id="@+id/upperObject"
             texture="@drawable/ic_launcher"
             width="1.0"
             height="1.0"
@@ -84,7 +84,7 @@ public class MyApp extends MeganekkoApp {
     public MyApp(Meganekko meganekko) {
         super(meganekko);
         setSceneFromXML(R.xml.scene);
-        SceneObject myObject = getScene().findObjectById("myObject");
+        SceneObject myObject = getScene().findObjectById(R.id.myObject);
     }
 }
 ```
