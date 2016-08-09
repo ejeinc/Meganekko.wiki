@@ -25,4 +25,6 @@ public class App extends MeganekkoApp {
 }
 ```
 
-主な役割分担としては、`MeganekkoActivity`を継承したクラスでは`Service`を起動したり`BroadcastReceiver`を設定したり、Androidのシステムに関わる処理を、`MeganekkoApp`を継承したクラスではVRシーンに関連する処理を中心に実装していくのが良いでしょう。
+主な役割分担としては、`MeganekkoActivity`を継承したクラスでは`Service`を起動したり`BroadcastReceiver`を設定したり、Androidのシステムやライフサイクルと関わる処理を書き、`MeganekkoApp`を継承したクラスではVRシーンに関連する処理を中心に書いていくのが良いでしょう。
+
+さらにVRシーンは`Scene`を継承したクラスを作成することで、シーンごとの処理を分割できます。複数シーンを遷移するアプリケーションの場合は`App.update()`よりも`Scene.update()`をオーバーライドして使った方がよいでしょう。
