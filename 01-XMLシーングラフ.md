@@ -35,6 +35,23 @@ drawableリソースを描画することもできます。
 </scene>
 ```
 
+drawableやlayoutを描画する際、`width`,`height`を省略すると描画サイズから必要な`width`,`height`を逆算して自動的に設定します。
+
+```xml
+<scene>
+    <object
+        texture="@drawable/ic_launcher"
+        y="1.0"
+        z="-5.0" />
+
+    <object
+        texture="@layout/hello_world"
+        x="2.0"
+        y="-1.5"
+        z="-4.0" />
+</scene>
+```
+
 オブジェクトは入れ子（ネスト）にすることができます。その場合、子要素のオブジェクトは親要素のオブジェクトの座標変換を引き継ぎます。
 
 ```xml
