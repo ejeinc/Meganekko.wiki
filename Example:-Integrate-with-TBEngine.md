@@ -41,7 +41,7 @@ public class App extends MeganekkoApp {
     public void update() {
 
         // Update the listener orientation
-        Quaternionf q = getScene().getViewOrientation();
+        Quaternionf q = getScene().getViewOrientation().invert();
         TBAudioEngine.setListenerOrientation(new TBQuat(q.x, q.y, q.z, q.w));
 
         super.update();
