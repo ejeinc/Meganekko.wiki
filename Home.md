@@ -1,3 +1,5 @@
+**Caution! Currently updating wiki pages. These information are written for prior to version 3.0.0.**
+
 ## How to use
 
 Add repository URL to build.gradle.
