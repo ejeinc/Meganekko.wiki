@@ -2,19 +2,11 @@
 
 ## How to use
 
-Add repository URL to build.gradle.
-
-```groovy
-repositories {
-    maven { url = 'http://ejeinc.github.io/Meganekko/repository' }
-}
-```
-
 Add dependency to build.gradle.
 
 ```groovy
 dependencies {
-    compile 'com.eje_c:meganekko:2.3.4'
+    compile 'org.meganekkovr:meganekko:3.0.1'
 }
 ```
 
@@ -23,7 +15,18 @@ Add some attributes to AndroidManifest.xml
 ```xml
 <application
     android:icon="@mipmap/ic_launcher"
-    android:label="@string/app_name">
+    android:label="@string/app_name"
+    android:theme="@android:style/Theme.Black.NoTitleBar.Fullscreen">
+
+    <!-- You have to declare this meta data to notify to system to launch Gear VR screen -->
+    <meta-data
+        android:name="com.samsung.android.vr.application.mode"
+        android:value="vr_only" />
+
+    <!-- Declare your App class extends MeganekkoApp -->
+    <meta-data
+        android:name="org.meganekkovr.App"
+        android:value="org.meganekkovr.sample.MyApp"/>
 
     <!-- Preferred configuration -->
     <activity
