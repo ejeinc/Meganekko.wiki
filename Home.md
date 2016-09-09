@@ -1,5 +1,3 @@
-**Caution! Currently updating wiki pages. These information are written for prior to version 3.0.0.**
-
 ## How to use
 
 Add dependency to build.gradle.
