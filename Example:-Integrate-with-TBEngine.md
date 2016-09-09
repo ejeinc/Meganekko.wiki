@@ -16,8 +16,6 @@ public class App extends MeganekkoApp {
     public void init() {
         super.init();
 
-        setSceneFromXmlAsset("scene.xml");
-
         // Specify sample rate, buffer size and activity context
         TBAudioEngine.init(44100, 512, getContext());
         // Start audio processing in the engine
