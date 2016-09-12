@@ -27,6 +27,15 @@
 
 ## Entity & Component
 
+Meganekko (above 3.0.0) is based on an entity-component-system pattern (ECS), a pattern common in game development that emphasizes composability over inheritance:
+
+* An `Entity` is a general-purpose object that inherently does and renders nothing.
+* A `Component` is a reusable module that is plugged into entities in order to provide appearance, behavior, and/or functionality. They are plug-and-play for objects.
+
+ECS lets us build complex entities with rich behavior by plugging different reusable components into the sockets on the entity. Contrast this to traditional inheritance where if we want to extend an object, we would have to manually create a new class to do so.
+
+ECS grants developers the key to permissionless innovation. Developers can write, share, and plug in components that extend new features or iterate upon existing features.
+
 ## &lt;scene&gt;
 
 ## &lt;entity&gt;
