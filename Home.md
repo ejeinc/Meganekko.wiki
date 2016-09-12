@@ -4,7 +4,7 @@ Add dependency to build.gradle.
 
 ```groovy
 dependencies {
-    compile 'org.meganekkovr:meganekko:3.0.1'
+    compile 'org.meganekkovr:meganekko:3.0.2'
 }
 ```
 
