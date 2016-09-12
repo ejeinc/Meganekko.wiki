@@ -34,11 +34,15 @@ Meganekko (above 3.0.0) is based on an entity-component-system pattern (ECS), a 
 
 ECS lets us build complex entities with rich behavior by plugging different reusable components into the sockets on the entity. Contrast this to traditional inheritance where if we want to extend an object, we would have to manually create a new class to do so.
 
-ECS grants developers the key to permissionless innovation. Developers can write, share, and plug in components that extend new features or iterate upon existing features.
+`Component`s are represented as XML attributes such as `geometry`, `surface`.
 
 ## &lt;scene&gt;
 
+This is root element of scene graph.
+
 ## &lt;entity&gt;
+
+Creates empty `Entity`. You can attach component with XML attribute or Java code.
 
 ## &lt;camera&gt;
 
