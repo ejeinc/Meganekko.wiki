@@ -40,7 +40,9 @@ ECS lets us build complex entities with rich behavior by plugging different reus
 
 ## &lt;scene&gt;
 
-This is root element of scene graph.
+A scene is represented by the `<scene>` element. The scene is the global root object, and all entities are contained within the scene.
+
+The scene inherits from the `Entity` class so it inherits all of its properties, its methods, the ability to attach components.
 
 ## &lt;entity&gt;
 
