@@ -14,5 +14,13 @@
             scale="1.5 1.25 1"
             rotation="0 -45 0"/>
 
+    <entity position="-5 2 -5">
+        <view src="@layout/my_view"/>
+        <view src="@layout/my_view" position="0 -1 0"/>
+    </entity>
+
+    <camera>
+        <img src="@drawable/cursor"/>
+    </camera>
 </scene>
 ```
