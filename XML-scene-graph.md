@@ -2,7 +2,8 @@
 <scene>
 
     <entity geometry="primitive: globe"
-            surface="renderer: @drawable/background"/>
+            surface="renderer: @drawable/background"
+            id="background"/>
 
     <entity geometry="primitive: plane; width: 1.6; height: 0.9;"
             surface="renderer: @layout/my_view"
@@ -14,7 +15,8 @@
             scale="1.5 1.25 1"
             rotation="0 -45 0"/>
 
-    <entity position="-5 2 -5">
+    <entity position="-5 2 -5"
+            id="container">
         <view src="@layout/my_view"/>
         <view src="@layout/my_view" position="0 -1 0"/>
     </entity>
@@ -43,6 +45,23 @@ This is root element of scene graph.
 ## &lt;entity&gt;
 
 Creates empty `Entity`. You can attach component with XML attribute or Java code.
+
+Example:
+
+```java
+// Get entity with ID
+Entity entity = getScene().findById("myID");
+
+// Attach SurfaceRendererComponent to render something
+SurfaceRendererComponent surfaceRenderer = new SurfaceRendererComponent();
+surfaceRenderer.setCanvasRenderer(myRenderer);
+entity.add(surfaceRenderer);
+
+// Attach GeometryComponent to define geometry
+GeometryComponent geometry = new GeometryComponent();
+geometry.buildPlane(1.6f, 1.2f);
+entity.add(geometry);
+```
 
 ## &lt;camera&gt;
 
