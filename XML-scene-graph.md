@@ -24,3 +24,21 @@
     </camera>
 </scene>
 ```
+
+## Entity & Component
+
+## &lt;scene&gt;
+
+## &lt;entity&gt;
+
+## &lt;camera&gt;
+
+Creates `Entity` which has `CameraComponent`. This element's children are shown on fixed position because `CameraComponent` rotates Entity to match to head tracking.
+
+## &lt;img&gt;
+
+Creates `Entity` which renders image on plane geometry.
+
+## &lt;view&gt;
+
+Creates `Entity` which renders `View` on plane geometry.
