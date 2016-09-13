@@ -1,1 +1,0 @@
-[deprecated] pages are for prior to version 3.0.0.
