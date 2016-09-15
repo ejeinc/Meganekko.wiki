@@ -58,3 +58,51 @@ To:
 * Add `<application theme="@android:style/Theme.Black.NoTitleBar.Fullscreen">` if not specified.
 * Add `<meta-data android:name="com.samsung.android.vr.application.mode" android:value="vr_only"/>` if omitted.
 * Replace `<meta-data android:name="com.eje_c.meganekko.App">` to `<meta-data android:name="org.meganekkovr.App">`.
+
+## MeganekkoApp
+
+* Replace `setSceneFromXML` to `setSceneFromXml`
+* Replace `getScene().getViewOrientation()` to `getCenterViewRotation()`
+
+### update()
+
+```java
+public void update() {
+}
+```
+
+To:
+
+```java
+public void update(FrameInput frame) {
+}
+```
+
+## Scene
+
+* Replace `getViewOrientation()` to `getApp().getCenterViewRotation()`
+
+## Entity (SceneObject)
+
+* Replace `animate().start(app)` to `animate().start()` (`start()` has no arguments)
+* Replace `findObjectById` to `findById`
+
+## Material
+
+Functional alternative to Material is `SurfaceRendererComponent` but APIs are drastically changed.
+
+### Video rendering
+
+```java
+Material material = Material.from(mediaPlayer);
+object.material(material);
+```
+
+To:
+
+```java
+SurfaceRendererComponent surfaceRenderer = new SurfaceRendererComponent();
+surfaceRenderer.setContinuousUpdate(true);
+mediaPlayer.setSurface(surfaceRenderer.getSurface());
+entity.add(surfaceRenderer);
+```
