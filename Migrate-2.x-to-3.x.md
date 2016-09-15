@@ -1,4 +1,4 @@
-## package name
+## Package name
 
 Package name is changed from 3.x. New package name is `org.meganekkovr`. All classes should be imported from it (or its sub packages).
 
@@ -10,14 +10,11 @@ Package name is changed from 3.x. New package name is `org.meganekkovr`. All cla
 * Replace `x`,`y`,`z` attributes to `position="x y z"`
 * Replace `<object>` to `<entity>`
 
-## AndroidManifest.xml
-
-* Add `<application theme="@android:style/Theme.Black.NoTitleBar.Fullscreen">` if not specified.
-* Add `<meta-data android:name="com.samsung.android.vr.application.mode" android:value="vr_only"/>` if omitted.
-* Replace `<meta-data android:name="com.eje_c.meganekko.App">` to `<meta-data android:name="org.meganekkovr.App">`.
+Example:
 
 ```xml
-<scene class="com.eje_c.videolink4.PlayerScene">
+<scene>
+    <globe id="@+id/player"/>
 
     <object id="@+id/waiting">
 
@@ -29,10 +26,35 @@ Package name is changed from 3.x. New package name is `org.meganekkovr`. All cla
         <globe
             opacity="0.7"
             texture="@drawable/background"/>
-
     </object>
-
-    <globe id="@+id/player"/>
-
 </scene>
 ```
+
+To:
+
+```xml
+<scene>
+    <entity
+        geometry="primitive: globe"
+        id="@+id/player"/>
+
+    <entity id="@+id/waiting">
+
+        <view
+            id="@+id/text"
+            position="0 0 -5"
+            src="@layout/waiting"/>
+
+        <entity
+            geometry="primitive: globe;"
+            opacity="0.7"
+            surface="renderer: @drawable/background"/>
+    </entity>
+</scene>
+```
+
+## AndroidManifest.xml
+
+* Add `<application theme="@android:style/Theme.Black.NoTitleBar.Fullscreen">` if not specified.
+* Add `<meta-data android:name="com.samsung.android.vr.application.mode" android:value="vr_only"/>` if omitted.
+* Replace `<meta-data android:name="com.eje_c.meganekko.App">` to `<meta-data android:name="org.meganekkovr.App">`.
