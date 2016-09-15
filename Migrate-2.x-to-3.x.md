@@ -89,7 +89,7 @@ public void update(FrameInput frame) {
 
 ## Material
 
-Functional alternative to Material is `SurfaceRendererComponent` but APIs are drastically changed.
+Functional alternative to `Material` is `SurfaceRendererComponent` but APIs are drastically changed.
 
 ### Video rendering
 
@@ -105,4 +105,21 @@ SurfaceRendererComponent surfaceRenderer = new SurfaceRendererComponent();
 surfaceRenderer.setContinuousUpdate(true);
 mediaPlayer.setSurface(surfaceRenderer.getSurface());
 entity.add(surfaceRenderer);
+```
+
+## Mesh
+
+Functional alternative to `Mesh` is `GeometryComponent`. It has similar APIs to `Mesh`.
+
+```java
+Mesh mesh = Mesh.createQuad(width, height);
+object.mesh(mesh);
+```
+
+To:
+
+```java
+GeometryComponent geometry = new GeometryComponent();
+geometry.buildQuad(width, height);
+entity.add(geometry);
 ```
