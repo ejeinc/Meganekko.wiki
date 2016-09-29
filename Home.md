@@ -24,14 +24,13 @@ Add some attributes to AndroidManifest.xml
     <!-- Declare your App class extends MeganekkoApp -->
     <meta-data
         android:name="org.meganekkovr.App"
-        android:value="org.meganekkovr.sample.MyApp"/>
+        android:value="com.your.company.App"/>
 
     <!-- Preferred configuration -->
     <activity
-        android:name=".MainActivity"
+        android:name="org.meganekkovr.GearVRActivity"
         android:configChanges="orientation|screenSize|keyboard|keyboardHidden"
         android:excludeFromRecents="true"
-        android:label="@string/app_name"
         android:launchMode="singleTask"
         android:screenOrientation="landscape">
 
