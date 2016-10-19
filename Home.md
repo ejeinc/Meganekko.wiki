@@ -42,3 +42,14 @@ Add some attributes to AndroidManifest.xml
     </activity>
 </application>
 ```
+
+## Other resources
+
+These documents in Oculus official website are useful in using Meganekko.
+
+* [Oculus Signature File (osig) and Application Signing](https://developer3.oculus.com/documentation/mobilesdk/latest/concepts/mobile-submission-sig-file/)
+* [Developer Mode: Running Apps Outside of the Gear VR Headset](https://developer3.oculus.com/documentation/mobilesdk/latest/concepts/mobile-troublesh-device-run-app-outside/)
+* [Android Manifest Settings](https://developer3.oculus.com/documentation/mobilesdk/latest/concepts/mobile-native-manifest/)
+* [Mobile VR Media Overview](https://developer3.oculus.com/documentation/mobilesdk/latest/concepts/mobile-media-overview/)
+* [Mobile Best Practices](https://developer3.oculus.com/documentation/mobilesdk/latest/concepts/book-mobile-best-practices/)
+* [Testing and Troubleshooting](https://developer3.oculus.com/documentation/mobilesdk/latest/concepts/book-testing/)
