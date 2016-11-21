@@ -8,6 +8,16 @@ Meganekko is an open-source Gear VR application framework for creating virtual r
 </scene>
 ```
 
+and
+
+```xml
+<?xml version="1.0" encoding="utf-8"?>
+<TextView xmlns:android="http://schemas.android.com/apk/res/android"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Hello World!!"/>
+```
+
 ## How to use
 
 Add dependency to build.gradle.
