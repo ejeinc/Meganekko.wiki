@@ -1,3 +1,13 @@
+## What is Meganekko?
+
+Meganekko is an open-source Gear VR application framework for creating virtual reality (VR) experiences with standard Android development skills. Example:
+
+```xml
+<scene>
+    <view src="@layout/view" position="0 0 -10"/>
+</scene>
+```
+
 ## How to use
 
 Add dependency to build.gradle.
