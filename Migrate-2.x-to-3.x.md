@@ -80,7 +80,7 @@ public void update(FrameInput frame) {
 
 ## Scene
 
-* Replace `getViewOrientation()` to `getApp().getCenterViewRotation()`
+* Replace `getViewOrientation()` to `HeadTransform.getInstance().getQuaternion()`
 
 ## Entity (SceneObject)
 
@@ -123,3 +123,22 @@ GeometryComponent geometry = new GeometryComponent();
 geometry.buildQuad(width, height);
 entity.add(geometry);
 ```
+
+Old method | New method
+--- | ---
+Threads.spawn(runnable) | new Thread(runnable).start()
+MeganekkoApp.setSceneFromXML() | MeganekkoApp.setSceneFromXml()
+MeganekkoApp.update() | MeganekkoApp.update(FrameInput frame)
+SceneObject | Entity
+SceneObject.animate().start(app) | Entity.animate().start()
+Material.StereoMode | SurfaceRendererComponent.StereoMode
+MeganekkoApp.recenter() | OVRApp.getInstance().recenterYaw(true)
+MeganekkoApp.onKeyShortPress() | MeganekkoApp.onKeyPressed()
+SceneObject.findObjectById() | Entity.findById()
+Scene.getViewOrientation() | HeadTransform.getInstance().getQuaternion()
+Scene.onResume() | Scene.onStartRendering()
+Scene.onPause() | Scene.onStopRendering()
+Scene.initialize(app) | Scene.init()
+Scene.isLookingAt(obj) | LookDetector.getInstance().isLookingAt(obj)
+Scene.getLookingPoint(obj) | LookDetector.getInstance().getLookingPoint(obj)
+Mesh.createQuad(width, height) | new GeometryComponent(); geometry.buildQuad(width, height);
