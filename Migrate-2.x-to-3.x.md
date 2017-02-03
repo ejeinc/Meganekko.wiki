@@ -132,10 +132,9 @@ MeganekkoApp.update() | MeganekkoApp.update(FrameInput frame)
 MeganekkoApp.runOnGlThread(runnable, delay) | new Handler(Looper.getMainLooper()).postDelayed(() -> runOnGlThread(runnable), delay);
 SceneObject | Entity
 SceneObject.animate().start(app) | Entity.animate().start()
-SceneObject.updateViewLayout(true) | SceneObject.remove(GeometryComponent.class); SceneObject.remove(SurfaceRendererComponent.class); SceneObject.add(GeometryComponent.from(view)); SceneObject.add(SurfaceRendererComponent.from(view));
-Material.StereoMode | SurfaceRendererComponent.StereoMode
-MeganekkoApp.recenter() | OVRApp.getInstance().recenterYaw(true)
-MeganekkoApp.onKeyShortPress() | MeganekkoApp.onKeyPressed()
+SceneObject.updateViewLayout(true) | Entity.remove(GeometryComponent.class); Entity.remove(SurfaceRendererComponent.class); Entity.add(GeometryComponent.from(view)); Entity.add(SurfaceRendererComponent.from(view));
+SceneObject.getChildrenCount() | Entity.getChildren().size()
+SceneObject.getChildByIndex(i) | Entity.getChildren().get(i)
 SceneObject.findObjectById() | Entity.findById()
 Scene.getViewOrientation() | HeadTransform.getInstance().getQuaternion()
 Scene.onResume() | Scene.onStartRendering()
@@ -143,4 +142,7 @@ Scene.onPause() | Scene.onStopRendering()
 Scene.initialize(app) | Scene.init()
 Scene.isLookingAt(obj) | LookDetector.getInstance().isLookingAt(obj)
 Scene.getLookingPoint(obj) | LookDetector.getInstance().getLookingPoint(obj)
+Material.StereoMode | SurfaceRendererComponent.StereoMode
+MeganekkoApp.recenter() | OVRApp.getInstance().recenterYaw(true)
+MeganekkoApp.onKeyShortPress() | MeganekkoApp.onKeyPressed()
 Mesh.createQuad(width, height) | new GeometryComponent(); geometry.buildQuad(width, height);
