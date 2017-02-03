@@ -129,6 +129,7 @@ Old method | New method
 Threads.spawn(runnable) | new Thread(runnable).start()
 MeganekkoApp.setSceneFromXML() | MeganekkoApp.setSceneFromXml()
 MeganekkoApp.update() | MeganekkoApp.update(FrameInput frame)
+MeganekkoApp.runOnGlThread(runnable, delay) | new Handler(Looper.getMainLooper()).postDelayed(() -> runOnGlThread(runnable), delay);
 SceneObject | Entity
 SceneObject.animate().start(app) | Entity.animate().start()
 Material.StereoMode | SurfaceRendererComponent.StereoMode
