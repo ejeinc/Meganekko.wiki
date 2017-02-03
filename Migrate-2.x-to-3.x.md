@@ -132,6 +132,7 @@ MeganekkoApp.update() | MeganekkoApp.update(FrameInput frame)
 MeganekkoApp.runOnGlThread(runnable, delay) | new Handler(Looper.getMainLooper()).postDelayed(() -> runOnGlThread(runnable), delay);
 SceneObject | Entity
 SceneObject.animate().start(app) | Entity.animate().start()
+SceneObject.updateViewLayout(true) | SceneObject.remove(GeometryComponent.class); SceneObject.remove(SurfaceRendererComponent.class); SceneObject.add(GeometryComponent.from(view)); SceneObject.add(SurfaceRendererComponent.from(view));
 Material.StereoMode | SurfaceRendererComponent.StereoMode
 MeganekkoApp.recenter() | OVRApp.getInstance().recenterYaw(true)
 MeganekkoApp.onKeyShortPress() | MeganekkoApp.onKeyPressed()
