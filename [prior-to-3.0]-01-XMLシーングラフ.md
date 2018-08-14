@@ -83,7 +83,7 @@ drawableやlayoutを描画する際、`width`,`height`を省略すると描画�
 
 ## シーンの設定
 
-XMLシーンを作成してres/xml/内に配置したら、`MeganekkoApp`を継承したクラスのコンストラクタで`setSceneFromXML`を呼び出すことでシーンが描画されるようになります。
+XMLシーンを作成してres/xml/内に配置したら、`MeganekkoApp`を継承したクラスの`setSceneFromXML`を呼び出すことでシーンが描画されるようになります。
 
 ```java
 public class MyApp extends MeganekkoApp {
